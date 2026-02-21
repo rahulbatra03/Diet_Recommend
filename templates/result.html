@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet & Workout Recommendations</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/r.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow-lg p-4">
+            <h1 class="text-center mb-4">Diet & Workout Recommendations <i class="fas fa-heartbeat text-danger"></i></h1>
+
+            {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+            {% else %}
+                <div class="recommendation-section">
+                    <h3><i class="fas fa-utensils text-primary"></i> Recommended Restaurants</h3>
+                    <ul>
+                        {% for i in restaurant_names %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="recommendation-section">
+                    <h3><i class="fas fa-coffee text-warning"></i> Breakfast</h3>
+                    <ul>
+                        {% for i in breakfast_names %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="recommendation-section">
+                    <h3><i class="fas fa-drumstick-bite text-success"></i> Lunch</h3>
+                    <ul>
+                        {% for i in lunch_names %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="recommendation-section">
+                    <h3><i class="fas fa-pizza-slice text-danger"></i> Dinners</h3>
+                    <ul>
+                        {% for i in dinner_names %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="recommendation-section">
+                    <h3><i class="fas fa-dumbbell text-info"></i> Workout Plans</h3>
+                    <ul>
+                        {% for i in workout_names %}
+                            <li>{{ i }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
